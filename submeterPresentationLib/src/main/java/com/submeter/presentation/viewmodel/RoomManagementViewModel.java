@@ -23,14 +23,7 @@ public class RoomManagementViewModel extends ViewModel {
     private final MutableLiveData<RoomDTO> roomLiveData = new MutableLiveData<>();
     private final MutableLiveData<String> toastMessageLiveData = new MutableLiveData<>();
 
-    // Constructor injection for RoomService
-    public RoomManagementViewModel(RoomService roomService) {
-        this.roomService = roomService;
-    }
 
-    public RoomManagementViewModel() {
-        this.roomService = ServiceManager.getRoomService();
-    }
 
     public LiveData<RoomDTO> getRoomLiveData() {
         return roomLiveData;
@@ -38,6 +31,15 @@ public class RoomManagementViewModel extends ViewModel {
 
     public LiveData<String> getToastMessageLiveData() {
         return toastMessageLiveData;
+    }
+
+    // Constructor injection for RoomService
+    public RoomManagementViewModel(RoomService roomService) {
+        this.roomService = roomService;
+    }
+
+    public RoomManagementViewModel() {
+        this.roomService = ServiceManager.getRoomService();
     }
 
     // --- Asynchronous Add Room ---

@@ -1,6 +1,7 @@
 package com.submeter.service.impl.core;
 
 import com.submeter.commonlib.dto.SubmeterAllocationDTO;
+import com.submeter.commonlib.dto.SubmeterDTO;
 import com.submeter.commonlib.response.OperationResult;
 import com.submeter.data.dao.SubmeterAllocationDao;
 import com.submeter.data.entities.SubmeterAllocation;
@@ -8,6 +9,7 @@ import com.submeter.service.SubmeterAllocationService;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 public class SubmeterAllocationServiceImpl implements SubmeterAllocationService {
 
@@ -132,6 +134,28 @@ public class SubmeterAllocationServiceImpl implements SubmeterAllocationService 
             }
         } catch (Exception e) {
             return OperationResult.failure("Unable to update allocation: " + e.getMessage());
+        }
+    }
+
+    @Override
+    public OperationResult<List<SubmeterAllocationDTO>> getAll() {
+        try {
+            List<SubmeterAllocation> submeterAllocations = allocationDao.getAllAllocations();
+            List<SubmeterAllocationDTO> dtos = submeterAllocations.stream()
+                    .map(sub -> new SubmeterAllocationDTO(
+                            sub.getId(),
+                            sub.getMeterId(),
+                            sub.getRoomId(),
+                            sub.getStartingDate(),
+                            sub.getEndingDate(),
+                            "",
+                            ""
+                    ))
+                    .collect(Collectors.toList());
+
+            return OperationResult.success(dtos, "Submeters retrieved successfully.");
+        } catch (Exception e) {
+            return OperationResult.failure("Unable to retrieve submeters list: " + e.getMessage());
         }
     }
 

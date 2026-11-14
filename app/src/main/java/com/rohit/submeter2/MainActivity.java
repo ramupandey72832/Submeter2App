@@ -131,7 +131,7 @@ public class MainActivity extends AppCompatActivity {
                 NavigationUtils.replaceFragment(this, new DashboardFragment(), containerId);
                 return true;
             } else if (itemId == R.id.room) {
-                // NavigationUtils.replaceFragment(this, new RoomsFragment(), containerId);
+                 NavigationUtils.replaceFragment(this, new AllocatedSubmeterSummaryFragment(), containerId);
                 return true;
             } else if (itemId == R.id.report) {
                 NavigationUtils.replaceFragment(this, new ExportImportBillFragment(), containerId);
