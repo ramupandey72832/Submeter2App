@@ -131,6 +131,7 @@ public class MeterRecordingFragment extends Fragment {
                 .currentReading(currentReading)
                 .ratePerUnit(Double.parseDouble(binding.etRatePerUnit.getText().toString()))
                 .fixedCharge(Double.parseDouble(binding.etFixCharge.getText().toString()))
+                .extraCharge(Double.parseDouble(binding.etExtraCharge.getText().toString()))
                 .note(binding.etNote.getText().toString())
                 .billingDate(UiDateUtils.formatDateForDb(Calendar.getInstance()))
                 .build();

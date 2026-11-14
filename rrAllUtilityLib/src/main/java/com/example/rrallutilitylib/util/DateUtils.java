@@ -8,29 +8,37 @@ import java.util.Date;
 import java.util.Locale;
 
 public class DateUtils {
-    // Format displayed to users in the UI
     private static final SimpleDateFormat DISPLAY_FORMAT = new SimpleDateFormat("dd-MM-yyyy", Locale.getDefault());
-
-    // Format required for SQLite sorting and range queries
     private static final SimpleDateFormat DB_FORMAT = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
 
-    /**
-     * Converts a user-entered or picker-selected date string into the database storage format.
-     */
-    public static String toDatabaseFormat(String displayDateStr) {
+    public static String toDatabaseFormat(String dateStr) {
+        if (dateStr == null || dateStr.trim().isEmpty()) {
+            return dateStr;
+        }
+
+        // If it's already in yyyy-MM-dd format, return it as-is immediately
+        if (dateStr.matches("^\\d{4}-\\d{2}-\\d{2}$")) {
+            return dateStr;
+        }
+
         try {
-            Date date = DISPLAY_FORMAT.parse(displayDateStr);
-            return date != null ? DB_FORMAT.format(date) : displayDateStr;
+            Date date = DISPLAY_FORMAT.parse(dateStr);
+            return date != null ? DB_FORMAT.format(date) : dateStr;
         } catch (ParseException e) {
-            // Fallback or return as-is if already formatted
-            return displayDateStr;
+            return dateStr;
         }
     }
 
-    /**
-     * Converts a database date string into the user-friendly UI display format.
-     */
     public static String toDisplayFormat(String dbDateStr) {
+        if (dbDateStr == null || dbDateStr.trim().isEmpty()) {
+            return dbDateStr;
+        }
+
+        // If it's already in dd-MM-yyyy format, return it as-is
+        if (dbDateStr.matches("^\\d{2}-\\d{2}-\\d{4}$")) {
+            return dbDateStr;
+        }
+
         try {
             Date date = DB_FORMAT.parse(dbDateStr);
             return date != null ? DISPLAY_FORMAT.format(date) : dbDateStr;
@@ -39,12 +47,7 @@ public class DateUtils {
         }
     }
 
-    /**
-     * Formats a raw java.util.Date object into the database format.
-     */
     public static String formatDateForDb(Date date) {
         return DB_FORMAT.format(date);
     }
-
-
 }
