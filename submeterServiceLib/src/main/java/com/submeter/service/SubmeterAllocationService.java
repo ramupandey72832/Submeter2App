@@ -12,4 +12,5 @@ public interface SubmeterAllocationService {
     OperationResult<SubmeterAllocationDTO> getById(int id);
     OperationResult<Void> update(SubmeterAllocationDTO submeterAllocationDTO);
     OperationResult<List<SubmeterAllocationDTO>> getAll( );
+    OperationResult<List<SubmeterAllocationDTO>> getAllActiveAllocation( );
 }

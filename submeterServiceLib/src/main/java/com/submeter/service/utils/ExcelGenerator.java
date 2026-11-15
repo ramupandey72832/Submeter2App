@@ -122,7 +122,9 @@ public class ExcelGenerator {
 
         Workbook workbook = null;
         try (ByteArrayInputStream bais = new ByteArrayInputStream(excelBytes)) {
-            workbook = Workbook.getWorkbook(bais);
+            jxl.WorkbookSettings ws = new jxl.WorkbookSettings();
+            ws.setEncoding("UTF-8");
+            workbook = Workbook.getWorkbook(bais, ws);
 
             Map<String, DatabaseBackupDao.TableRecordSet> importedData = new LinkedHashMap<>();
 
@@ -132,16 +134,42 @@ public class ExcelGenerator {
 
                 int rows = sheet.getRows();
                 int cols = sheet.getColumns();
-                if (rows <= 1) continue;
+                if (rows <= 1 || cols == 0) continue;
 
-                List<String> columns = readRowValues(sheet, 0, cols);
+                // 1. Read headers and stop at the first blank trailing column
+                List<String> rawHeaders = readRowValues(sheet, 0, cols);
+                List<String> columns = new ArrayList<>();
+                for (String header : rawHeaders) {
+                    if (header != null && !header.trim().isEmpty()) {
+                        columns.add(header.trim());
+                    } else {
+                        break;
+                    }
+                }
+                if (columns.isEmpty()) continue;
+
+                // 2. Read data rows, ignoring completely blank trailing rows
                 List<List<String>> dataRows = new ArrayList<>();
-
                 for (int r = 1; r < rows; r++) {
-                    dataRows.add(readRowValues(sheet, r, columns.size()));
+                    List<String> rowValues = readRowValues(sheet, r, columns.size());
+                    boolean hasAnyData = false;
+                    for (String val : rowValues) {
+                        if (val != null && !val.trim().isEmpty()) {
+                            hasAnyData = true;
+                            break;
+                        }
+                    }
+                    if (hasAnyData) {
+                        dataRows.add(rowValues);
+                    }
                 }
 
                 importedData.put(tableName, new DatabaseBackupDao.TableRecordSet(columns, dataRows));
+            }
+
+            // 3. Prevent wiping the database if no valid backup sheets were matched
+            if (importedData.isEmpty()) {
+                return OperationResult.failure("No valid backup sheets found in the Excel file.");
             }
 
             // Directly send parsed record sets to the DAO

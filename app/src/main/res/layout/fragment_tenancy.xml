@@ -37,7 +37,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Enter room number"
-            android:inputType="number"
+            android:inputType="text"
             android:layout_marginBottom="8dp" />
 
         <!-- Tenant Aadhaar Label -->
@@ -55,7 +55,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Enter tenant Aadhaar number"
-            android:inputType="number"
+            android:inputType="text"
             android:layout_marginBottom="8dp" />
 
         <!-- Start Date Label -->
@@ -193,7 +193,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Room Number"
-            android:inputType="number"
+            android:inputType="text"
             android:enabled="false"
             android:layout_marginBottom="8dp" />
 
@@ -212,7 +212,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Tenant Aadhaar"
-            android:inputType="number"
+            android:inputType="text"
             android:enabled="false"
             android:layout_marginBottom="8dp" />
 

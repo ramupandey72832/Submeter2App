@@ -71,7 +71,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Enter identification (AADHAAR) number"
-            android:inputType="number"
+            android:inputType="text"
             android:layout_marginBottom="8dp" />
 
         <!-- Address Label -->

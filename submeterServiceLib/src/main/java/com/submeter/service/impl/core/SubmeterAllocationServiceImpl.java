@@ -159,6 +159,28 @@ public class SubmeterAllocationServiceImpl implements SubmeterAllocationService 
         }
     }
 
+    @Override
+    public OperationResult<List<SubmeterAllocationDTO>> getAllActiveAllocation() {
+        try {
+            List<SubmeterAllocation> submeterAllocations = allocationDao.getAllActiveAllocation();
+            List<SubmeterAllocationDTO> dtos = submeterAllocations.stream()
+                    .map(sub -> new SubmeterAllocationDTO(
+                            sub.getId(),
+                            sub.getMeterId(),
+                            sub.getRoomId(),
+                            sub.getStartingDate(),
+                            sub.getEndingDate(),
+                            "",
+                            ""
+                    ))
+                    .collect(Collectors.toList());
+
+            return OperationResult.success(dtos, "Submeters retrieved successfully.");
+        } catch (Exception e) {
+            return OperationResult.failure("Unable to retrieve submeters list: " + e.getMessage());
+        }
+    }
+
     private SubmeterAllocationDTO mapEntityToDto(SubmeterAllocation entity) {
         SubmeterAllocationDTO dto = new SubmeterAllocationDTO();
         dto.setId(entity.getId());

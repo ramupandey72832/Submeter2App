@@ -101,7 +101,7 @@ public class AllocatedSubmeterSummaryViewModel  extends ViewModel {
         executorService.execute(() -> {
             try {
                 // 1. Fetch all submeter allocations
-                OperationResult<List<SubmeterAllocationDTO>> allocationResult = submeterAllocationService.getAll();
+                OperationResult<List<SubmeterAllocationDTO>> allocationResult = submeterAllocationService.getAllActiveAllocation();
 
                 if (allocationResult == null || !allocationResult.isSuccess() || allocationResult.getData() == null) {
                     toastMessageLiveData.postValue("Failed to fetch submeter allocations.");

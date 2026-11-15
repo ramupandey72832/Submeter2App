@@ -41,6 +41,6 @@ public class BillDTO implements Serializable {
         }
 
         public double getTotalAmount() {
-                return (getUnitsConsumed() * ratePerUnit) + fixedCharge + extraCharge;
+                return  Math.round( (getUnitsConsumed() * ratePerUnit) + fixedCharge + extraCharge );
         }
     }

@@ -12,6 +12,7 @@ public interface SubmeterAllocationDao {
     List<SubmeterAllocation> getActiveAllocationsByMeterId(int meterId) throws SQLException;
     List<SubmeterAllocation> getActiveAllocationsByRoomId(int roomId) throws SQLException;
     List<SubmeterAllocation> getAllAllocations() throws SQLException;
+    List<SubmeterAllocation> getAllActiveAllocation() throws SQLException;
     boolean endAllocation(int allocationId, String endDate) throws SQLException;
     boolean updateAllocation(SubmeterAllocation allocation) throws SQLException;
     boolean deleteAllocation(int allocationId) throws SQLException;

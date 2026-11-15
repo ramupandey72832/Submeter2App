@@ -106,9 +106,14 @@ public class MeterRecordingFragment extends Fragment {
 
         String roomNumber = binding.etRoomNumber.getText().toString().trim();
         String currentStr = binding.etCurrentMeterReading.getText().toString().trim();
+        String rateStr = binding.etRatePerUnit.getText().toString().trim();
+        String fixedStr = binding.etFixCharge.getText().toString().trim();
+        String extraStr = binding.etExtraCharge.getText().toString().trim();
 
+        // 1. Validate Current Reading
         if (currentStr.isEmpty()) {
             binding.etCurrentMeterReading.setError("Enter current reading");
+            binding.etCurrentMeterReading.requestFocus();
             return;
         }
 
@@ -117,8 +122,22 @@ public class MeterRecordingFragment extends Fragment {
 
         if (currentReading < previousReading) {
             binding.etCurrentMeterReading.setError("Cannot be lower than previous (" + previousReading + ")");
+            binding.etCurrentMeterReading.requestFocus();
             return;
         }
+
+        // 2. Validate Rate Per Unit
+        if (rateStr.isEmpty()) {
+            binding.etRatePerUnit.setError("Enter rate per unit");
+            binding.etRatePerUnit.requestFocus();
+            return;
+        }
+
+        // 3. Validate Fixed Charge (Default to 0.0 if empty, or enforce entry)
+        double fixedCharge = fixedStr.isEmpty() ? 0.0 : Double.parseDouble(fixedStr);
+
+        // 4. Validate Extra Charge (Default to 0.0 if empty, or enforce entry)
+        double extraCharge = extraStr.isEmpty() ? 0.0 : Double.parseDouble(extraStr);
 
         BillDTO billDTO = BillDTO.builder()
                 .roomNumber(roomNumber)
@@ -129,10 +148,10 @@ public class MeterRecordingFragment extends Fragment {
                 .previousReadingId(currentLoadedState.getPreviousReadingId())
                 .previousReading(previousReading)
                 .currentReading(currentReading)
-                .ratePerUnit(Double.parseDouble(binding.etRatePerUnit.getText().toString()))
-                .fixedCharge(Double.parseDouble(binding.etFixCharge.getText().toString()))
-                .extraCharge(Double.parseDouble(binding.etExtraCharge.getText().toString()))
-                .note(binding.etNote.getText().toString())
+                .ratePerUnit(Double.parseDouble(rateStr))
+                .fixedCharge(fixedCharge)
+                .extraCharge(extraCharge)
+                .note(binding.etNote.getText().toString().trim())
                 .billingDate(UiDateUtils.formatDateForDb(Calendar.getInstance()))
                 .build();
 

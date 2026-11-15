@@ -37,7 +37,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Enter meter serial number"
-            android:inputType="number"
+            android:inputType="text"
             android:layout_marginBottom="8dp" />
 
         <!-- Room Number Label -->
@@ -55,7 +55,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Enter room number"
-            android:inputType="number"
+            android:inputType="text"
             android:layout_marginBottom="8dp" />
 
         <!-- Starting Date Label -->
@@ -192,7 +192,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Meter Number"
-            android:inputType="number"
+            android:inputType="text"
             android:enabled="false"
             android:layout_marginBottom="8dp" />
 
@@ -211,7 +211,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Room Number"
-            android:inputType="number"
+            android:inputType="text"
             android:enabled="false"
             android:layout_marginBottom="8dp" />
 

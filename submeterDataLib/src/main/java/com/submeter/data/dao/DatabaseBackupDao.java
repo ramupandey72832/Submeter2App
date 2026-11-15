@@ -133,12 +133,11 @@ public class DatabaseBackupDao {
                 try (PreparedStatement preparedStatement = connection.prepareStatement(insertSql)) {
                     for (List<String> rowData : rows) {
                         for (int c = 0; c < columns.size(); c++) {
-                            String cellContent = (c < rowData.size()) ? rowData.get(c) : null;
-                            if (cellContent == null || cellContent.isEmpty()) {
-                                preparedStatement.setNull(c + 1, java.sql.Types.NULL);
-                            } else {
-                                preparedStatement.setString(c + 1, cellContent);
-                            }
+                            // Get the cell content, or default to an empty string if out of bounds
+                            String cellContent = (c < rowData.size()) ? rowData.get(c) : "";
+
+                            // Keep whatever it is as a string (avoids forcing SQL NULL)
+                            preparedStatement.setString(c + 1, cellContent != null ? cellContent : "");
                         }
                         preparedStatement.addBatch();
                     }

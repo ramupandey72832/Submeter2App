@@ -54,6 +54,12 @@ public class SqlLiteSubmeterAllocationDao implements SubmeterAllocationDao {
     }
 
     @Override
+    public List<SubmeterAllocation> getAllActiveAllocation() throws SQLException {
+        String sql = PropertiesLoader.getProperty("queries.properties", "allocation.get_all_active");
+        return JdbcHelper.executeQueryList(sql, this::mapResultSetToAllocation);
+    }
+
+    @Override
     public boolean endAllocation(int allocationId, String endDate) throws SQLException {
         String sql = PropertiesLoader.getProperty("queries.properties", "allocation.end");
         return JdbcHelper.executeUpdate(sql, endDate, allocationId);
