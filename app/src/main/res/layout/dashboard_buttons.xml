@@ -199,7 +199,7 @@
                             android:layout_width="@dimen/action_icon_size"
                             android:layout_height="@dimen/action_icon_size"
                             android:layout_gravity="center"
-                            android:src="@drawable/ic_refresh"
+                            android:src="@drawable/baseline_join_inner_24"
                             app:tint="?attr/colorPrimary" />
                     </FrameLayout>
                     <TextView
@@ -234,7 +234,7 @@
                             android:layout_width="@dimen/action_icon_size"
                             android:layout_height="@dimen/action_icon_size"
                             android:layout_gravity="center"
-                            android:src="@drawable/ic_delete"
+                            android:src="@drawable/baseline_bedroom_child_24"
                             app:tint="?attr/colorError" />
                     </FrameLayout>
                     <TextView
@@ -245,7 +245,7 @@
                         android:textAppearance="@style/TextAppearance.App.LabelBody"
                         android:textColor="?attr/colorOnSurface"
                         android:textSize="@dimen/text_size_label"
-                        android:text="ADD / UPDATE Tenancy" />
+                        android:text="Add / Update Tenancy" />
                 </LinearLayout>
 
                 <LinearLayout

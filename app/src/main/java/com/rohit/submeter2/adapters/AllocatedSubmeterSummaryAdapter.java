@@ -8,6 +8,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.rrallutilitylib.util.DateUtils;
 import com.rohit.submeter2.R;
 import com.rohit.submeter2.databinding.AllocatedSubmeterSummaryItemBinding;
 import com.rohit.submeter2.databinding.BillItemBinding;
@@ -50,7 +51,7 @@ public class AllocatedSubmeterSummaryAdapter extends RecyclerView.Adapter<Alloca
 
         holder.binding.tvSubmeterSerial.setText(item.getSubmeterSerial());
         holder.binding.tvLatestReading.setText(Long.toString(item.getLatestReading()));
-        holder.binding.tvReadingUpdatedDate.setText("Updated:  "+item.getReadingDate());
+        holder.binding.tvReadingUpdatedDate.setText("Updated:  "+ DateUtils.toDisplayFormat(item.getReadingDate()));
 
         holder.binding.tvTenantName.setText(item.getTenantName());
 

@@ -136,7 +136,7 @@ public class AllocatedSubmeterSummaryViewModel  extends ViewModel {
 
                         // Example lookup via tenancyService / tenantService (adjust method names to match your service API)
                         OperationResult<TenancyDTO> activeTenancy = tenancyService.getActiveTenancyByRoomId(allocation.getRoomId());
-                        if (activeTenancy != null) {
+                        if (activeTenancy != null && activeTenancy.isSuccess() && activeTenancy.getData() != null) {
                             OperationResult<TenantDTO> tenantResult = tenantService.getByTenantId(activeTenancy.getData().getTenantId());
                             if (tenantResult != null && tenantResult.isSuccess() && tenantResult.getData() != null) {
                                 summary.setTenantName(tenantResult.getData().getName());
