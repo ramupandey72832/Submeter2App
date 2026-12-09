@@ -7,6 +7,7 @@ import android.graphics.Typeface;
 
 import androidx.annotation.NonNull;
 
+import com.example.rrallutilitylib.util.DateUtils;
 import com.submeter.commonlib.dto.BillDTO;
 
 import java.util.Locale;
@@ -46,7 +47,7 @@ public class ReceiptCanvasRenderer {
         // Line 2: Bill Date & Bill No. (Bold ID)
         currentY += leading + 2;
         paint.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.NORMAL));
-        canvas.drawText("Bill Date : " + bill.getBillingDate(), startX + sidePadding, currentY, paint);
+        canvas.drawText("Bill Date : " + DateUtils.toDisplayFormat( bill.getBillingDate() ), startX + sidePadding, currentY, paint);
 
         paint.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD));
         canvas.drawText("Bill No.  : " + bill.getId(), startX + (width / 2f) + 5, currentY, paint);
@@ -254,7 +255,7 @@ public class ReceiptCanvasRenderer {
         // Row 3: Bill Date
         currentY += leading + 2;
         paint.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.NORMAL));
-        canvas.drawText("Bill Date : " + bill.getBillingDate(), startX + sidePadding, currentY, paint);
+        canvas.drawText("Bill Date : " + DateUtils.toDisplayFormat( bill.getBillingDate() ), startX + sidePadding, currentY, paint);
 
         // Row 4: Bill ID / No.
         currentY += leading + 2;

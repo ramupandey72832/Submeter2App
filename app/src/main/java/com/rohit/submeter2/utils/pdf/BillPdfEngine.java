@@ -8,6 +8,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.example.rrallutilitylib.util.DateUtils;
 import com.itextpdf.text.Document;
 import com.itextpdf.text.Element;
 import com.itextpdf.text.Font;
@@ -142,7 +143,7 @@ public class BillPdfEngine {
                 table.addCell(createCell(String.valueOf(b.getId()), bodyFont, Element.ALIGN_CENTER));
                 table.addCell(createCell(b.getRoomNumber(), bodyFont, Element.ALIGN_CENTER));
                 table.addCell(createCell(b.getTenantName(), bodyFont, Element.ALIGN_LEFT));
-                table.addCell(createCell(b.getBillingDate(), bodyFont, Element.ALIGN_CENTER));
+                table.addCell(createCell(DateUtils.toDisplayFormat( b.getBillingDate() ), bodyFont, Element.ALIGN_CENTER));
                 table.addCell(createCell(b.getMeterSerialNumber(), bodyFont, Element.ALIGN_CENTER));
                 table.addCell(createCell(String.valueOf(b.getPreviousReading()), bodyFont, Element.ALIGN_RIGHT));
                 table.addCell(createCell(String.valueOf(b.getCurrentReading()), bodyFont, Element.ALIGN_RIGHT));

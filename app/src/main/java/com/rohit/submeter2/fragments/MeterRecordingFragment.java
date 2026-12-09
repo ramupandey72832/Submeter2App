@@ -88,6 +88,7 @@ public class MeterRecordingFragment extends Fragment {
             if (viewModel.isOperationSuccess() && viewModel.getUiState() != null) {
                 this.currentLoadedState = viewModel.getUiState();
 
+                binding.tvTenantName.setText("Tenant Name :"+currentLoadedState.getTenantName());
                 binding.etMeterSerialNumber.setText(currentLoadedState.getSerialNumber());
                 binding.etLastMeterReading.setText(String.valueOf(currentLoadedState.getPreviousReadingValue()));
                 binding.etRatePerUnit.setText(String.valueOf(currentLoadedState.getDefaultRate()));
@@ -162,6 +163,7 @@ public class MeterRecordingFragment extends Fragment {
     private void setInitialInputLockdown() {
         toggleInputs(false);
         this.currentLoadedState = null;
+        binding.tvTenantName.setText("Tenant Name :");
         binding.etMeterSerialNumber.setText("");
         binding.etLastMeterReading.setText("");
         binding.etCurrentMeterReading.setText("");
